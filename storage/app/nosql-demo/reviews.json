@@ -1,0 +1,13 @@
+[
+    {
+        "id": "6b14d61366ff4af501857cb1",
+        "userId": 3,
+        "displayName": "Khách hàng mẫu",
+        "content": "Chuyến demo: xe sạch, khởi hành đúng giờ.",
+        "lichChayId": 141,
+        "tuyenId": 1,
+        "rating": 5,
+        "createdAt": "2026-12-06T03:27:15.778000+00:00",
+        "updatedAt": "2026-12-06T03:27:15.778000+00:00"
+    }
+]

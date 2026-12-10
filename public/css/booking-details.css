@@ -1,0 +1,25 @@
+.booking-details{min-width:0;color:#364e6d;font-size:14px;line-height:1.6}
+.booking-stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:18px;background:#f5f8fc;border:1px solid #e1e8f1;border-radius:12px}
+.booking-stop{min-width:0;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+.booking-detail-label{font-size:12px;font-weight:700;color:#71839c}
+.booking-stop strong{font-size:14px;font-weight:700;color:#284363}
+.booking-stop time{font-size:12px;color:#607590}
+.booking-passengers-title{font-size:14px;font-weight:750;color:#284363;margin:22px 0 12px}
+.booking-passengers{padding:0;margin:0;list-style:none;display:grid;gap:10px}
+.booking-passenger{display:flex;gap:14px;align-items:center;min-width:0;padding:13px 15px;border:1px solid #e1e8f1;border-radius:10px;background:#fff;break-inside:avoid}
+.booking-seat{flex:0 0 auto;font-size:12px;font-weight:750;color:#426daa;background:#edf3fd;padding:6px 9px;border-radius:7px}
+.booking-person{display:flex;flex-direction:column;min-width:0;gap:2px;overflow-wrap:anywhere}
+.booking-person strong{font-size:14px;color:#364e6d;font-weight:650}
+.booking-person>span{font-size:12px;color:#71839c}
+.issued-travel-details{padding:24px 26px;border-top:1px solid #edf1f6}
+.issued-ticket-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,260px);gap:24px;align-items:center;padding:24px 26px;border-top:1px solid #edf1f6;background:#fbfcfe}
+.issued-print h2{font-size:17px;font-weight:750;color:#284363;margin:0 0 8px}
+.issued-print p{font-size:13px;color:#71839c;line-height:1.7;margin:0 0 16px}
+.issued-print .btn{white-space:normal}
+.ticket-qr-block{text-align:center;min-width:0;break-inside:avoid}
+.ticket-qr-image{display:inline-block;max-width:100%;background:#fff;padding:8px;border:1px solid #e1e8f1;border-radius:12px;line-height:0}
+.ticket-qr-image svg{max-width:100%;height:auto}
+.ticket-qr-block p{font-size:12px;color:#71839c;line-height:1.7;margin:10px 0 0}
+.issued-ticket .issued-note{padding:16px 22px}
+@media(max-width:575px){.booking-stops{grid-template-columns:minmax(0,1fr);gap:16px;padding:15px}.booking-stop+.booking-stop{border-top:1px solid #e1e8f1;padding-top:14px}.booking-passenger{gap:10px;padding:12px}.issued-travel-details{padding:20px 18px}.issued-ticket-bottom{grid-template-columns:minmax(0,1fr);padding:20px 18px;gap:20px}.issued-print{text-align:center}.issued-ticket-bottom .ticket-qr-block{grid-row:1}}
+@media print{.booking-stops,.booking-passenger{break-inside:avoid}.booking-stops{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-stop+.booking-stop{border-top:0;padding-top:0}}

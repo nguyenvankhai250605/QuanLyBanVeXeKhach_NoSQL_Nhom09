@@ -1,0 +1,9 @@
+@extends('layouts.admin')
+@section('content')
+<h1>{{ $item?'Cập nhật điểm đón trả':'Thêm điểm đón trả' }}</h1><div class="card p-4"><form method="post" action="{{ $item?route('admin.points.update',$item->id):route('admin.points.store') }}">@csrf @if($item)@method('PUT')@endif
+<label class="form-label" for="route-point">Tuyến</label><select id="route-point" class="form-select mb-3" name="tuyen_id" required>@foreach($routes as $route)<option value="{{ $route->id }}" @selected(old('tuyen_id',$item?->tuyen_id)==$route->id)>{{ $route->ten_tuyen }}</option>@endforeach</select>
+@foreach(['ten'=>'Tên điểm','dia_chi'=>'Địa chỉ','thu_tu'=>'Thứ tự trên tuyến','so_phut'=>'Số phút tính từ giờ khởi hành'] as $field=>$label)<label class="form-label" for="point-{{ $field }}">{{ $label }}</label><input id="point-{{ $field }}" name="{{ $field }}" class="form-control mb-3" type="{{ in_array($field,['thu_tu','so_phut'])?'number':'text' }}" value="{{ old($field,$item?->$field) }}" required>@endforeach
+@foreach(['cho_don'=>'Cho đón khách','cho_tra'=>'Cho trả khách','is_active'=>'Đang hoạt động'] as $field=>$label)<label class="form-check mb-2"><input type="checkbox" class="form-check-input" name="{{ $field }}" value="1" @checked(old($field,$item?->$field??true))>{{ $label }}</label>@endforeach
+<p class="small text-muted">Thứ tự và số phút phải tăng theo hành trình. Điểm đón phải đứng trước điểm trả. Thông tin đã lưu trên vé cũ được giữ nguyên khi bạn sửa điểm.</p>
+<button class="btn btn-primary">Lưu điểm</button> <a class="btn btn-outline-secondary" href="{{ route('admin.points') }}">Quay lại</a></form></div>
+@endsection

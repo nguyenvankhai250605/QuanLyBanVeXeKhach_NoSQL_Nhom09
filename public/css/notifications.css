@@ -1,0 +1,18 @@
+/* Floating messages never add height above the home banner. */
+.flash-stack { position:fixed;top:84px;right:20px;z-index:1080;width:min(390px,calc(100vw - 32px));display:grid;gap:10px;pointer-events:none; }
+.flash-notice { position:relative;display:flex;align-items:flex-start;gap:12px;padding:16px 40px 18px 16px;overflow:hidden;border:1px solid #d8e7df;border-radius:13px;background:#fff;box-shadow:0 10px 34px #19354e24;color:#29445b;pointer-events:auto;transition:opacity .22s ease,transform .22s ease; }
+.flash-success { --flash-accent:#168b68; }.flash-error { --flash-accent:#bd5364;border-color:#eed9de; }
+.flash-symbol { flex-shrink:0;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;color:var(--flash-accent);background:#f2f7f5;font-weight:800;font-size:15px; }
+.flash-content { min-width:0; }.flash-content strong { display:block;font-size:12px;color:var(--flash-accent);margin-bottom:4px; }.flash-content p { margin:0;font-size:12px;line-height:1.6;overflow-wrap:anywhere; }
+.flash-close { position:absolute;top:9px;right:10px;width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:5px;background:transparent;color:#8290a2;font-size:21px;line-height:1; }
+.flash-close:hover { background:#eef2f7;color:#29445b; }.flash-close:focus-visible { outline:2px solid var(--flash-accent); }
+.flash-lifetime { position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--flash-accent);transform-origin:left;animation:flash-countdown 3s linear forwards; }
+.flash-notice.is-leaving { opacity:0;transform:translateY(-8px);pointer-events:none; }
+.form-error-summary { padding-top:18px;padding-bottom:18px; }
+[data-theme="dark"] .flash-notice { background:#22263a;color:#dbe3f5;border-color:#35405d;box-shadow:0 10px 34px #0005; }
+[data-theme="dark"] .flash-success { --flash-accent:#58d4aa; }[data-theme="dark"] .flash-error { --flash-accent:#ff9cac; }[data-theme="dark"] .flash-symbol { background:#ffffff0b; }[data-theme="dark"] .flash-close:hover { background:#ffffff0b;color:#fff; }
+@keyframes flash-countdown { to { transform:scaleX(0); } }
+@media(max-width:575px) { .flash-stack { top:76px;right:12px;width:calc(100vw - 24px); }.flash-notice { padding:13px 36px 15px 13px; }.flash-content p { font-size:11px; } }
+@media(prefers-reduced-motion:reduce) { .flash-notice { transition:none; }.flash-lifetime { animation:none; } }
+
+.flash-info{--flash-accent:#2867b2;border-color:#cbdcf0;}

@@ -1,0 +1,63 @@
+/* Shared pagination: independent of Bootstrap/Tailwind component selectors. */
+.vexe-pagination {
+    --pager-surface: #fff;
+    --pager-border: #e2e7f0;
+    --pager-text: #34405c;
+    --pager-muted: #66738b;
+    --pager-accent: #4361ee;
+    --pager-hover: #eef1ff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    width: 100%;
+    margin: 20px 0 4px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+}
+[data-theme="dark"] .vexe-pagination {
+    --pager-surface: #1a1d2e;
+    --pager-border: #35405d;
+    --pager-text: #d9e0f4;
+    --pager-muted: #a1aac3;
+    --pager-accent: #4361ee;
+    --pager-hover: #272e4c;
+}
+.vexe-pagination .pager-summary { margin: 0; color: var(--pager-muted); font-size: 12px; }
+.vexe-pagination .pager-summary strong { color: var(--pager-text); font-weight: 600; }
+.vexe-pagination .pager-controls { display: flex; align-items: center; gap: 6px; margin-left: auto; max-width:100%; flex-wrap:wrap; }
+.vexe-pagination .pager-pages { display: flex; gap: 6px; align-items: center; padding: 0; margin: 0; list-style: none; flex-wrap:wrap; justify-content:center; }
+.vexe-pagination .pager-link, .vexe-pagination .pager-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--pager-border);
+    border-radius: 9px;
+    background: var(--pager-surface);
+    color: var(--pager-text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s;
+}
+.vexe-pagination a.pager-link:hover { background: var(--pager-hover); border-color: #7d8ff1; color: var(--pager-text); }
+.vexe-pagination a.pager-link:focus-visible { outline: 3px solid #92a3ff; outline-offset: 2px; }
+.vexe-pagination .pager-link.is-current { color: #fff; background: var(--pager-accent); border-color: var(--pager-accent); }
+.vexe-pagination .pager-link.is-disabled { color: var(--pager-muted); opacity: .55; cursor: default; }
+.vexe-pagination .pager-ellipsis { border-color: transparent; background: transparent; min-width: 22px; padding: 0 3px; color: var(--pager-muted); }
+.vexe-pagination .pager-mobile-position { display: none; color: var(--pager-text); white-space: nowrap; font-size: 12px; }
+@media(max-width: 767px) {
+    .vexe-pagination { justify-content: center; gap: 10px; }
+    .vexe-pagination .pager-summary { flex-basis: 100%; text-align: center; }
+    .vexe-pagination .pager-controls { width: 100%; margin-left: 0; justify-content: center; gap: 12px; }
+    .vexe-pagination .pager-pages { display: none; }
+    .vexe-pagination .pager-mobile-position { display: inline; }
+    .vexe-pagination .pager-link { min-width: 38px; height: 38px; }
+}

@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-hold-until]').forEach(el=>{const tick=()=>{const left=Math.max(0,Math.ceil((Date.parse(el.dataset.holdUntil)-Date.now())/1000));el.textContent=left?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'Đã hết hạn';if(!left)document.querySelectorAll('[data-checkout-submit]').forEach(b=>b.disabled=true);};tick();setInterval(tick,1000);});

@@ -1,0 +1,5 @@
+/* Preserve the supplied artwork, reserve dimensions and retain contrast in both themes. */
+.brand-logo{display:block;object-fit:contain;object-position:center;background:#fff;flex-shrink:0;border:1px solid #e3eaf3;border-radius:10px;padding:2px;box-sizing:border-box}
+.brand-logo-nav{width:48px;height:48px;margin-right:10px}.brand-logo-admin{width:40px;height:40px}.brand-logo-ticket{width:40px;height:40px;border-radius:8px}.brand-logo-footer{width:64px;height:64px;border-radius:12px}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:12px}.footer-brand-tagline{display:block;font-size:11px;color:#bdcde2}.sidebar.collapsed .brand-logo-admin{margin-inline:auto}
+@media(max-width:575px){.brand-logo-nav{width:44px;height:44px;margin-right:8px}.navbar-vexe .navbar-brand{font-size:18px}.brand-logo-footer{width:56px;height:56px}.footer-brand-tagline{font-size:10px}}

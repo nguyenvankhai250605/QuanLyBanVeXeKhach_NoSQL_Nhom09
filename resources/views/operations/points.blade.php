@@ -1,0 +1,6 @@
+@extends('layouts.admin')
+@section('content')
+<div class="d-flex justify-content-between flex-wrap gap-2 mb-3"><h1>Điểm đón trả</h1><a class="btn btn-primary" href="{{ route('admin.points.create') }}">Thêm điểm</a></div>
+<form class="d-flex gap-2 mb-3"><select class="form-select" name="tuyen"><option value="">Tất cả tuyến</option>@foreach($routes as $route)<option value="{{ $route->id }}" @selected(request('tuyen')==$route->id)>{{ $route->ten_tuyen }}</option>@endforeach</select><button class="btn btn-outline-primary">Lọc</button></form>
+<div class="card p-3 table-responsive"><table class="table align-middle"><thead><tr><th>Tuyến</th><th>Điểm</th><th>Thứ tự / thời gian</th><th>Chức năng</th><th></th></tr></thead><tbody>@forelse($items as $point)<tr><td>{{ $point->tuyen->ten_tuyen }}</td><td>{{ $point->ten }}<br><small>{{ $point->dia_chi }}</small></td><td>{{ $point->thu_tu }} · +{{ $point->so_phut }} phút</td><td>{{ $point->cho_don?'Đón ':'' }}{{ $point->cho_tra?'Trả':'' }} · {{ $point->is_active?'Hoạt động':'Ngừng' }}</td><td><a href="{{ route('admin.points.edit',$point->id) }}">Sửa</a></td></tr>@empty<tr><td colspan="5">Chưa có điểm đón trả. Tạo ít nhất một điểm đón và một điểm trả cho mỗi tuyến.</td></tr>@endforelse</tbody></table>{{ $items->links() }}</div>
+@endsection

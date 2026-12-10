@@ -1,0 +1,28 @@
+// a. Danh sách địa điểm.
+FOR p IN places SORT p.name RETURN {key: p._key, name: p.name}
+
+// b. Những tuyến đi trực tiếp từ một địa điểm; tạo bind variable start với places/<key>.
+FOR v, e IN 1..1 OUTBOUND @start connections
+    SORT v.name
+    RETURN {destination: v.name, routeId: e.routeId}
+
+// c. Hành trình trực tiếp hoặc qua một điểm trung gian.
+// start và destination là _id của hai document places.
+FOR v, e, p IN 1..2 OUTBOUND @start connections
+    OPTIONS {uniqueVertices: 'path', uniqueEdges: 'path'}
+    FILTER v._id == @destination
+    SORT LENGTH(p.edges)
+    LIMIT 20
+    RETURN {places: p.vertices[*].name, routeIds: p.edges[*].routeId}
+
+// d. Thống kê địa điểm có nhiều tuyến đi nhất.
+FOR e IN connections
+    COLLECT source = e._from WITH COUNT INTO total
+    SORT total DESC
+    RETURN {place: DOCUMENT(source).name, outgoingRoutes: total}
+
+// e. Xem thông tin tuyến và hai quan hệ với địa điểm.
+FOR r IN routes
+    LET origin = FIRST(FOR p IN 1..1 INBOUND r departs RETURN p.name)
+    LET destination = FIRST(FOR p IN 1..1 OUTBOUND r arrives RETURN p.name)
+    RETURN {routeId: r.routeId, origin, destination}

@@ -1,0 +1,13 @@
+# docker compose exec redis redis-cli
+PING
+SCAN 0 MATCH trip_search:* COUNT 100
+GET trip_search:version
+# Thay 3 bằng ID thật được nosql:demo in ra:
+LRANGE recent_trips:3 0 9
+TTL recent_trips:3
+# Thử CRUD và TTL bằng key lab riêng, không thay dữ liệu ứng dụng:
+SET lab:vexe:demo "lan 1" EX 120
+GET lab:vexe:demo
+SET lab:vexe:demo "lan 2" EX 120
+TTL lab:vexe:demo
+DEL lab:vexe:demo
